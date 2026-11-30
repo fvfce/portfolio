@@ -47,6 +47,11 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Evita que el destino de los enlaces quede tapado por la barra fija */
+section {
+    scroll-margin-top: 5rem;
+}
+
 /* Selección de texto personalizada */
 ::selection {
     background-color: var(--acento-texto);
@@ -65,7 +70,7 @@ html {
     border-bottom: 1px solid var(--border);
     display: flex;
     justify-content: flex-end;
-    z-index: 5;
+    z-index: 10;
 }
 
 #nav-escritorio ul {
@@ -474,11 +479,8 @@ footer {
     gap: 10px;
     padding: 20px;
     display: none;
+    /* display: flex; */
     z-index: 1;
-}
-
-#nav-movil.abierto {
-    display: flex;
 }
 
 #nav-movil ul {
@@ -510,7 +512,7 @@ footer {
 }
 
 #boton-menu {
-    position: absolute;
+    position: fixed;
     left: 94%;
     top: .5%;
     font-size: 1.2rem;
@@ -518,7 +520,6 @@ footer {
     cursor: pointer;
     z-index: 2;
     user-select: none;
-    display: none;
     transition: transform .2s, color .2s;
 }
 
@@ -527,17 +528,10 @@ footer {
     color: var(--acento-texto);
 }
 
-#boton-menu.abierto {
-    position: fixed;
-    color: var(--bg-secondary);
-}
+
 
 /* TABLETS: misma distribución de escritorio, reposicionada para evitar desbordes */
 @media (min-width: 601px) and (max-width: 1024px) {
-    section {
-        scroll-margin-top: 5rem;
-    }
-
     header {
         margin-top: 25px;
         margin-left: 2rem;
@@ -837,9 +831,19 @@ footer {
         letter-spacing: 2.5px;
     }
 
+    /* En móvil solo se usa el menú hamburguesa */
+    #nav-escritorio {
+        display: none;
+    }
+
     #boton-menu {
         display: block;
     }
+
+    #boton-menu.boton-activo {
+        color: #E5E5E5;
+    }
+
 
     /* Efectos y animaciones de escritorio disponibles también en móvil */
     .nav-presentacion li:hover {
@@ -870,4 +874,27 @@ footer {
     #contacto li:hover {
         transform: translateY(-2px);
     }
+}
+
+
+#topographic-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* El header debe estar por encima de main y footer: si no, el contenido
+   que sube con el scroll se dibuja sobre la barra fija */
+header {
+    position: relative;
+    z-index: 20;
 }
