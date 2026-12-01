@@ -1,3 +1,6 @@
+/* =========================================
+   VARIABLES GLOBALES / TEMA
+   ========================================= */
 :root {
     /* Superficies */
     --bg-primary: #FAF9F7;
@@ -28,23 +31,32 @@
     --fuente-texto: "Roboto", sans-serif;
     --fuente-titulo: "Archivo Black", sans-serif;
     --fuente-subtitulo: "Oswald", sans-serif;
+
+    /* Permite animar height/block-size hacia "auto" en los desplegables */
+    interpolate-size: allow-keywords;
 }
 
+/* =========================================
+   RESET / BASE GLOBAL
+   ========================================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Base del documento */
 body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     background-color: var(--bg-primary);
+    overflow-x: clip; /* evita scroll horizontal por desbordes accidentales */
 }
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
 }
 
 /* Evita que el destino de los enlaces quede tapado por la barra fija */
@@ -58,7 +70,10 @@ section {
     color: var(--bg-secondary);
 }
 
-/* MENÚ DE ESCRITORIO: fondo blanco y borde inferior para separarlo del contenido */
+/* =========================================
+   SECCIÓN: NAVEGACIÓN DE ESCRITORIO
+   ========================================= */
+/* Barra fija superior con enlaces de navegación */
 #nav-escritorio {
     /* display: none; */
     width: 100%;
@@ -84,7 +99,26 @@ section {
 
 #nav-escritorio a {
     transition: .2s;
+    position: relative;
 }
+
+#nav-escritorio .nav-enlace::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+
+    background-color: #F26345;
+    left: 0;
+    bottom: -5px;
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+     transition: transform 0.2s ease;
+}
+
+
 
 .nav-enlace {
     text-decoration: none;
@@ -95,8 +129,8 @@ section {
     display: inline-block;
 }
 
-#nav-escritorio a:hover {
-    letter-spacing: 1.5px;
+#nav-escritorio a:hover::after {
+    transform: scale(1);
 }
 
 #nav-sobre-mi {
@@ -109,7 +143,7 @@ section {
 }
 
 #nav-sobre-mi:hover {
-    background-color: var(--acento-hover);
+    background-color: #F26345;
     letter-spacing: 1.2px;
 }
 
@@ -121,11 +155,15 @@ section {
     font-size: 1.1rem;
 }
 
+/* =========================================
+   SECCIÓN: HEADER / PRESENTACIÓN (HERO)
+   ========================================= */
 header {
     margin-top: 35px;
     margin-left: 3.5rem;
 }
 
+/* Contenedor principal de la presentación inicial */
 #presentacion {
     padding: 15px;
     padding-top: 7rem;
@@ -143,12 +181,67 @@ header {
     letter-spacing: 1px;
     font-size: 3.4rem;
     color: var(--text-primary);
+     animation: entrada-x 1s ease-out;
 }
 
 .titulo h1:last-child {
     color: transparent;
     -webkit-text-stroke: 1.4px var(--text-primary);
     margin-left: .7rem;
+
+    animation: entrada-rotate 1s ease-out;
+    animation-delay: .1s;
+    animation-fill-mode: both;
+   
+}
+
+@keyframes entrada-x {
+    from {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes entrada-y {
+     0% {
+        transform: translatey(50px);
+        opacity: 0;
+    }
+    100%{
+        transform: translatey(0);
+        opacity: 1;
+    }
+}
+
+@keyframes entrada-rotate {
+    from {
+        transform: translateY(20px) rotate(-5deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes aparecer {
+    0%{
+        transform: scale(0);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }
 
 .eslogan {
@@ -159,6 +252,10 @@ header {
     letter-spacing: 1px;
     font-weight: 400;
 
+    animation: entrada-rotate 1.2s ease-out;
+    animation-delay: .1s;
+    animation-fill-mode: both;
+
 }
 
 .nav-presentacion {
@@ -167,7 +264,7 @@ header {
 
 .nav-presentacion ul {
     list-style: none;
-    margin-top: -20px;
+    margin-top: -17px;
     margin-left: 20px;
     display: flex;
     gap: 20px;
@@ -191,6 +288,8 @@ header {
     border: solid 1px var(--border);
 
     transition: .3s;
+    animation:  aparecer .8s ease-out;
+    
 }
 
 .nav-presentacion li:hover {
@@ -213,7 +312,7 @@ header {
     box-shadow: 2px 4px var(--acento);
 }
 
-/* ICONO DE CAFÉ: usa el mismo naranja oscuro que los strong */
+/* ICONO DE CAFÉ */
 .icono-cafe {
     color: var(--acento-texto);
     width: 18px;
@@ -250,6 +349,9 @@ main {
     flex: 1;
 }
 
+/* =========================================
+   SECCIÓN: SOBRE MÍ (MAIN)
+   ========================================= */
 #sobre-mi {
     padding: 2rem;
     margin-top: 12rem;
@@ -292,12 +394,15 @@ main {
     text-align: center;
 }
 
-/* COLOR DE ÉNFASIS: texto strong en naranja oscuro */
+/* COLOR DE ÉNFASIS */
 strong {
     color: var(--acento-texto);
     letter-spacing: 2px;
 }
 
+/* =========================================
+   SECCIÓN: PROYECTOS (MAIN)
+   ========================================= */
 #proyectos {
     margin-top: 10rem;
     padding: 3rem;
@@ -324,8 +429,9 @@ strong {
     gap: 10px;
     border: 1px solid var(--border);
     border-radius: 8px;
-}
 
+    transition: .2s;
+}
 .card-destacada {
     background-color: var(--texto-oscuro);
     margin-left: auto;
@@ -382,6 +488,9 @@ strong {
 }
 
 
+/* =========================================
+   SECCIÓN: HABILIDADES / SKILLS (MAIN)
+   ========================================= */
 #habilidades {
     margin-top: 40px;
     padding: 15px;
@@ -426,6 +535,9 @@ strong {
     color: var(--acento);
 }
 
+/* =========================================
+   SECCIÓN: FOOTER / CONTACTO
+   ========================================= */
 footer {
     padding: 20px;
     background-color: var(--text-primary);
@@ -467,6 +579,10 @@ footer {
     transition: .2s;
 }
 
+/* =========================================
+   SECCIÓN: MENÚ MÓVIL / BOTÓN HAMBURGUESA
+   ========================================= */
+/* Panel lateral del menú móvil */
 #nav-movil {
     position: fixed;
     background-color: var(--acento-texto);
@@ -478,9 +594,31 @@ footer {
     flex-direction: column;
     gap: 10px;
     padding: 20px;
-    display: none;
-    /* display: flex; */
+    display: flex;
     z-index: 1;
+
+    /* Estado cerrado: fuera de pantalla, invisible y sin interacción */
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    will-change: transform, opacity;
+    transition:
+        transform .45s cubic-bezier(.22, .61, .36, 1),
+        opacity .3s ease,
+        visibility 0s linear .45s;
+}
+
+/* Estado abierto: vuelve a entrar en pantalla y recupera la interacción */
+#nav-movil.menu-abierto {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+        transform .45s cubic-bezier(.22, .61, .36, 1),
+        opacity .3s ease,
+        visibility 0s; /* sin retardo al abrir */
 }
 
 #nav-movil ul {
@@ -511,10 +649,12 @@ footer {
     text-underline-offset: 6px;
 }
 
+/* Botón hamburguesa (visible solo en móvil) */
 #boton-menu {
+    display: none; /* solo visible en móvil, donde se oculta el nav de escritorio */
     position: fixed;
-    left: 94%;
-    top: .5%;
+    right: 1rem;
+    top: .5rem;
     font-size: 1.2rem;
     color: var(--boton-menu-color);
     cursor: pointer;
@@ -530,7 +670,9 @@ footer {
 
 
 
-/* TABLETS: misma distribución de escritorio, reposicionada para evitar desbordes */
+/* =========================================
+   RESPONSIVE: TABLETS (601px - 1024px)
+   ========================================= */
 @media (min-width: 601px) and (max-width: 1024px) {
     header {
         margin-top: 25px;
@@ -637,12 +779,17 @@ footer {
     }
 }
 
+/* =========================================
+   RESPONSIVE: MÓVIL (<= 600px)
+   ========================================= */
 @media (max-width: 600px) {
     header {
         display: flex;
         flex-direction: column;
         padding: 5px;
         margin-top: 1rem;
+        margin-left: 0;
+        width: 100%;
     }
 
     #presentacion {
@@ -650,7 +797,7 @@ footer {
         padding-top: 4rem;
         display: flex;
         gap: 11px;
-        margin-left: -30px;
+        margin-left: 0;
     }
 
     .informacion {
@@ -877,6 +1024,7 @@ footer {
 }
 
 
+/* Canvas de fondo animado */
 #topographic-background {
     position: fixed;
     inset: 0;
@@ -886,15 +1034,91 @@ footer {
     pointer-events: none;
 }
 
+/* Capas de contenido por encima del fondo */
 main,
 footer {
     position: relative;
     z-index: 1;
 }
 
-/* El header debe estar por encima de main y footer: si no, el contenido
-   que sube con el scroll se dibuja sobre la barra fija */
+/* El header debe quedar por encima del contenido al hacer scroll */
 header {
     position: relative;
     z-index: 20;
+}
+
+/* =========================================
+   ANIMACIONES: MENÚ MÓVIL (ENTRADA DE ENLACES)
+   ========================================= */
+/* Entrada escalonada de los enlaces del menú móvil */
+#nav-movil li {
+    opacity: 0;
+    transform: translateX(24px);
+    transition:
+        transform .4s cubic-bezier(.22, .61, .36, 1),
+        opacity .35s ease;
+}
+
+#nav-movil.menu-abierto li {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+#nav-movil.menu-abierto li:nth-child(1) { transition-delay: .10s; }
+#nav-movil.menu-abierto li:nth-child(2) { transition-delay: .15s; }
+#nav-movil.menu-abierto li:nth-child(3) { transition-delay: .20s; }
+#nav-movil.menu-abierto li:nth-child(4) { transition-delay: .25s; }
+#nav-movil.menu-abierto li:nth-child(5) { transition-delay: .30s; }
+
+/* Al pasar el cursor, el desplazamiento debe responder de inmediato */
+#nav-movil.menu-abierto li:hover {
+    transition-delay: 0s;
+}
+
+/* ===== Animaciones de aparición al hacer scroll ===== */
+.reveal {
+    opacity: 0;
+    will-change: opacity, transform;
+    transition:
+        opacity .7s cubic-bezier(.22, .61, .36, 1),
+        transform .7s cubic-bezier(.22, .61, .36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Variantes de movimiento */
+.reveal-up {
+    transform: translateY(48px);
+}
+
+.reveal-left {
+    transform: translateX(-48px);
+}
+
+.reveal-right {
+    transform: translateX(48px);
+}
+
+.reveal-zoom {
+    transform: scale(.88);
+}
+
+/* =========================================
+   ACCESIBILIDAD: REDUCIR MOVIMIENTO
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+
+    #nav-movil,
+    #nav-movil.menu-abierto,
+    #nav-movil li,
+    #habilidades details::details-content,
+    .reveal {
+        transition: none;
+        transform: none;
+        opacity: 1;
+    }
 }
