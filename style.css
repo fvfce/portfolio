@@ -51,7 +51,8 @@ body {
     display: flex;
     flex-direction: column;
     background-color: var(--bg-primary);
-    overflow-x: clip; /* evita scroll horizontal por desbordes accidentales */
+    overflow-x: clip;
+    /* evita scroll horizontal por desbordes accidentales */
 }
 
 html {
@@ -115,7 +116,7 @@ section {
     transform: scaleX(0);
     transform-origin: left;
 
-     transition: transform 0.2s ease;
+    transition: transform 0.2s ease;
 }
 
 
@@ -181,7 +182,7 @@ header {
     letter-spacing: 1px;
     font-size: 3.4rem;
     color: var(--text-primary);
-     animation: entrada-x 1s ease-out;
+    animation: entrada-x 1s ease-out;
 }
 
 .titulo h1:last-child {
@@ -192,7 +193,7 @@ header {
     animation: entrada-rotate 1s ease-out;
     animation-delay: .1s;
     animation-fill-mode: both;
-   
+
 }
 
 @keyframes entrada-x {
@@ -208,11 +209,12 @@ header {
 }
 
 @keyframes entrada-y {
-     0% {
+    0% {
         transform: translatey(50px);
         opacity: 0;
     }
-    100%{
+
+    100% {
         transform: translatey(0);
         opacity: 1;
     }
@@ -231,7 +233,7 @@ header {
 }
 
 @keyframes aparecer {
-    0%{
+    0% {
         transform: scale(0);
     }
 
@@ -288,8 +290,8 @@ header {
     border: solid 1px var(--border);
 
     transition: .3s;
-    animation:  aparecer .8s ease-out;
-    
+    animation: aparecer .8s ease-out;
+
 }
 
 .nav-presentacion li:hover {
@@ -432,6 +434,7 @@ strong {
 
     transition: .2s;
 }
+
 .card-destacada {
     background-color: var(--texto-oscuro);
     margin-left: auto;
@@ -509,7 +512,7 @@ strong {
     border-bottom: 2px solid var(--border);
 }
 
-/* Títulos */
+/* Icono de flecha */
 #habilidades summary {
     font-family: var(--fuente-subtitulo);
     color: var(--text-primary);
@@ -517,6 +520,21 @@ strong {
     letter-spacing: 1.5px;
     cursor: pointer;
     text-align: left;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#habilidades summary::after {
+    content: "⌄";
+    color: var(--acento);
+    font-size: 1.5rem;
+    transition: transform .3s ease;
+}
+
+#habilidades details[open] summary::after {
+    transform: rotate(180deg);
 }
 
 /* Texto desplegado */
@@ -618,7 +636,8 @@ footer {
     transition:
         transform .45s cubic-bezier(.22, .61, .36, 1),
         opacity .3s ease,
-        visibility 0s; /* sin retardo al abrir */
+        visibility 0s;
+    /* sin retardo al abrir */
 }
 
 #nav-movil ul {
@@ -651,7 +670,8 @@ footer {
 
 /* Botón hamburguesa (visible solo en móvil) */
 #boton-menu {
-    display: none; /* solo visible en móvil, donde se oculta el nav de escritorio */
+    display: none;
+    /* solo visible en móvil, donde se oculta el nav de escritorio */
     position: fixed;
     right: 1rem;
     top: .5rem;
@@ -1064,11 +1084,25 @@ header {
     transform: translateX(0);
 }
 
-#nav-movil.menu-abierto li:nth-child(1) { transition-delay: .10s; }
-#nav-movil.menu-abierto li:nth-child(2) { transition-delay: .15s; }
-#nav-movil.menu-abierto li:nth-child(3) { transition-delay: .20s; }
-#nav-movil.menu-abierto li:nth-child(4) { transition-delay: .25s; }
-#nav-movil.menu-abierto li:nth-child(5) { transition-delay: .30s; }
+#nav-movil.menu-abierto li:nth-child(1) {
+    transition-delay: .10s;
+}
+
+#nav-movil.menu-abierto li:nth-child(2) {
+    transition-delay: .15s;
+}
+
+#nav-movil.menu-abierto li:nth-child(3) {
+    transition-delay: .20s;
+}
+
+#nav-movil.menu-abierto li:nth-child(4) {
+    transition-delay: .25s;
+}
+
+#nav-movil.menu-abierto li:nth-child(5) {
+    transition-delay: .30s;
+}
 
 /* Al pasar el cursor, el desplazamiento debe responder de inmediato */
 #nav-movil.menu-abierto li:hover {
